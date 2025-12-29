@@ -1,0 +1,176 @@
+# ConversaHub
+Plataforma SaaS de automação de atendimento via WhatsApp com IA  
+(Multi-tenant, escalável, custo controlado)
+
+---
+
+## Visão do Produto
+ConversaHub é um **SaaS de automação de atendimento** que permite a múltiplos clientes
+(clínicas, restaurantes, comércios) atenderem usuários via WhatsApp usando IA,
+com regras claras, controle de custos e possibilidade de integrações futuras.
+
+O sistema é **multi-tenant desde o início**.
+
+---
+
+## Stack definida (decisão tomada)
+
+### Infraestrutura
+- Cloud: AWS ou Google Cloud
+- Backend: VM fixa (EC2 / Compute Engine)
+- Banco: PostgreSQL em **VM separada**
+- Região: São Paulo
+
+### Integrações externas
+- WhatsApp: **Meta WhatsApp Cloud API**
+- IA: **OpenAI API**
+- Automações futuras: **n8n (opcional, desacoplado)**
+
+### Desenvolvimento
+- Backend: Node.js ou Python
+- Containers: Docker
+- Banco: PostgreSQL
+- Deploy: Docker na VM
+
+---
+
+## Arquitetura geral
+Usuário (WhatsApp)
+|
+Meta WhatsApp Cloud API
+|
+Backend ConversaHub (VM)
+|
+OpenAI API
+|
+PostgreSQL (VM separada)
+
+Futuro:
+Backend → Eventos → n8n → Integrações (pagamento, alertas, CRM)
+
+yaml
+Copiar código
+
+---
+
+## Multi-Tenant (obrigatório)
+
+Desde o início, o sistema suporta **múltiplos clientes**.
+
+### Conceitos
+- **Tenant** = cliente pagante
+- Cada mensagem pertence a um tenant
+- Cada tenant tem:
+  - Prompt próprio
+  - Regras próprias
+  - Limites próprios
+  - Integrações próprias
+
+Nenhum dado é compartilhado entre tenants.
+
+---
+
+## Modelo de dados (mínimo)
+
+### Tabelas essenciais
+- tenants
+- conversations
+- messages
+- events
+
+Exemplo de separação:
+- `tenant_id` presente em todas as entidades
+- Toda query é sempre filtrada por tenant
+
+---
+
+## Core de Conversa
+
+Responsabilidades do backend:
+- Receber mensagens do WhatsApp
+- Identificar o tenant
+- Manter contexto curto por conversa
+- Classificar intenção
+- Chamar IA
+- Retornar resposta
+- Registrar logs
+
+Nada de integração externa aqui.
+
+---
+
+## IA (uso responsável)
+- Modelo leve
+- Contexto curto
+- Prompt versionado por tenant
+- Fallback para humano
+
+Prompt é tratado como **código**.
+
+---
+
+## WhatsApp
+- Uso da WhatsApp Cloud API (Meta)
+- Webhooks configurados no backend
+- Até 1.000 conversas/mês grátis por WABA
+
+---
+
+## Custos iniciais (com free trial)
+Durante o free trial da cloud:
+- Infra: **R$ 0**
+- WhatsApp: **R$ 0**
+- IA: único custo real inicial
+
+Infra paga só depois dos créditos.
+
+---
+
+## O que NÃO entra agora
+- Billing automático
+- Frontend bonito
+- RAG avançado
+- Microsserviços
+- Kubernetes
+
+Produto nasce simples e sólido.
+
+---
+
+## Preparação local (antes do cartão)
+Tudo deve rodar localmente:
+
+- Backend containerizado
+- Postgres remoto simulado
+- Mock da IA
+- Simulador de WhatsApp
+- Logs funcionando
+
+Se roda local, sobe em cloud sem refatorar.
+
+---
+
+## Evolução planejada
+- Integração n8n por eventos
+- Confirmação de pagamento
+- Alertas operacionais
+- Planos por uso
+- Dashboard melhor
+
+Nada disso bloqueia o core.
+
+---
+
+## Filosofia do projeto
+- Multi-tenant desde o início
+- Código simples > arquitetura mirabolante
+- Custo previsível
+- Escala sem reescrever
+
+Primeiro funciona.
+Depois cresce.
+Depois embeleza.
+
+---
+
+Status: **Produto base definido**

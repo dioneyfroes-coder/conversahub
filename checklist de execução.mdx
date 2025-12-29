@@ -1,0 +1,240 @@
+Fase 1 — Base do projeto (fundação)
+1. Repositório e padrões
+
+ Criar repositório
+
+ Definir stack (Node)
+
+ Definir padrão de pastas
+
+ Criar .env.example
+
+ Configurar lint / formatter (mínimo)
+
+2. Docker local
+
+ Criar Dockerfile do backend
+
+ Criar docker-compose.yml (somente backend)
+
+ Subir container local
+
+ Healthcheck simples (/health)
+
+Objetivo: garantir que deploy = subir container.
+
+Fase 2 — Multi-tenant (obrigatório)
+3. Modelo de dados
+
+ Tabela tenants
+
+ Tabela conversations
+
+ Tabela messages
+
+ Tabela events
+
+ Índices por tenant_id
+
+Nada de feature sem tenant_id.
+
+4. Resolução de tenant
+
+ Identificar tenant por:
+
+número do WhatsApp (WABA)
+
+ou token interno
+
+ Middleware de tenant
+
+ Bloquear acesso sem tenant válido
+
+Sem tenant resolvido, request morre.
+
+Fase 3 — Core de conversa
+5. Endpoint de mensagem
+
+ Endpoint /messages
+
+ Recebe texto + identificador do usuário
+
+ Cria/recupera conversa
+
+ Anexa mensagem ao contexto
+
+6. Contexto e estado
+
+ Limitar histórico (ex: últimas 10 mensagens)
+
+ Armazenar estado da conversa
+
+ Reset automático por inatividade
+
+Custo controlado começa aqui.
+
+7. Classificação de intenção
+
+ Intenções básicas:
+
+agendamento
+
+pedido
+
+dúvida
+
+humano
+
+ Engine simples (regra ou IA leve)
+
+ Fallback padrão
+
+Fase 4 — IA (mock → real)
+8. Camada de IA (abstração)
+
+ Interface única para IA
+
+ Implementação mock (apenas testes)
+
+ Implementação OpenAI real
+
+ Switch por env
+
+Nunca chame OpenAI direto do controller.
+
+9. Prompt por tenant
+
+ Prompt versionado por tenant
+
+ Prompt carregado do banco ou arquivo
+
+ Validação de prompt
+
+Prompt é dado crítico.
+
+Fase 5 — WhatsApp
+10. Simulador local
+
+ Payload mock do WhatsApp
+
+ Script para simular conversa
+
+ Teste end-to-end local
+
+Sem WhatsApp real ainda.
+
+11. Integração WhatsApp Cloud API
+
+ Webhook de verificação
+
+ Webhook de mensagens
+
+ Envio de resposta
+
+ Tratamento de erro
+
+Aqui o produto “ganha vida”.
+
+Fase 6 — Segurança e operação
+12. Segurança mínima
+
+ Variáveis sensíveis só via env
+
+ Sanitização de input
+
+ Rate limit básico
+
+ Logs estruturados
+
+13. Logs e métricas
+
+ Log de mensagens
+
+ Log de erro
+
+ Tempo de resposta
+
+ Identificação por tenant
+
+Sem log, sem escala.
+
+Fase 7 — Banco separado (produção)
+14. Postgres remoto
+
+ Criar VM do banco
+
+ Configurar firewall
+
+ Criar usuário restrito
+
+ Conectar backend remoto
+
+Docker não muda.
+
+15. Backup
+
+ Dump diário automático
+
+ Testar restore
+
+ Documentar processo
+
+Backup não testado = backup inexistente.
+
+Fase 8 — Eventos (base para n8n)
+16. Sistema de eventos
+
+ Criar tabela events
+
+ Emitir eventos internos:
+
+conversa_finalizada
+
+pedido_confirmado
+
+agendamento_criado
+
+ Webhook de saída (futuro n8n)
+
+Não integra agora, só prepara.
+
+Fase 9 — Pronto para vender
+17. Limites e controle
+
+ Limite de mensagens por tenant
+
+ Corte automático de IA
+
+ Fallback humano
+
+Protege sua margem.
+
+18. Documentação mínima
+
+ README atualizado
+
+ Variáveis de ambiente
+
+ Processo de deploy
+
+ Processo de rollback
+
+Ordem de execução recomendada
+
+Fase 1 → 3
+
+Fase 4 (mock IA)
+
+Fase 5 (simulador)
+
+Fase 6
+
+WhatsApp real
+
+Banco separado
+
+Eventos
+
+Regra de ouro
+
+Se uma tarefa não move o sistema para responder mensagens reais, ela é secundária.
