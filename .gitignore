@@ -1,0 +1,16 @@
+.env*
+.env.example
+.env.development
+.env.production
+
+node_modules/
+dist/
+build/
+.cache/
+.next/
+out/
+.DS_Store
+.vscode/
+.idea/
+*.log
+/src/generated/prisma

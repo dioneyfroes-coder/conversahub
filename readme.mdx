@@ -1,10 +1,12 @@
 # ConversaHub
+
 Plataforma SaaS de automação de atendimento via WhatsApp com IA  
 (Multi-tenant, escalável, custo controlado)
 
 ---
 
 ## Visão do Produto
+
 ConversaHub é um **SaaS de automação de atendimento** que permite a múltiplos clientes
 (clínicas, restaurantes, comércios) atenderem usuários via WhatsApp usando IA,
 com regras claras, controle de custos e possibilidade de integrações futuras.
@@ -16,17 +18,20 @@ O sistema é **multi-tenant desde o início**.
 ## Stack definida (decisão tomada)
 
 ### Infraestrutura
+
 - Cloud: AWS ou Google Cloud
 - Backend: VM fixa (EC2 / Compute Engine)
 - Banco: PostgreSQL em **VM separada**
 - Região: São Paulo
 
 ### Integrações externas
+
 - WhatsApp: **Meta WhatsApp Cloud API**
 - IA: **OpenAI API**
 - Automações futuras: **n8n (opcional, desacoplado)**
 
 ### Desenvolvimento
+
 - Backend: Node.js ou Python
 - Containers: Docker
 - Banco: PostgreSQL
@@ -35,6 +40,7 @@ O sistema é **multi-tenant desde o início**.
 ---
 
 ## Arquitetura geral
+
 Usuário (WhatsApp)
 |
 Meta WhatsApp Cloud API
@@ -58,6 +64,7 @@ Copiar código
 Desde o início, o sistema suporta **múltiplos clientes**.
 
 ### Conceitos
+
 - **Tenant** = cliente pagante
 - Cada mensagem pertence a um tenant
 - Cada tenant tem:
@@ -73,12 +80,14 @@ Nenhum dado é compartilhado entre tenants.
 ## Modelo de dados (mínimo)
 
 ### Tabelas essenciais
+
 - tenants
 - conversations
 - messages
 - events
 
 Exemplo de separação:
+
 - `tenant_id` presente em todas as entidades
 - Toda query é sempre filtrada por tenant
 
@@ -87,6 +96,7 @@ Exemplo de separação:
 ## Core de Conversa
 
 Responsabilidades do backend:
+
 - Receber mensagens do WhatsApp
 - Identificar o tenant
 - Manter contexto curto por conversa
@@ -100,6 +110,7 @@ Nada de integração externa aqui.
 ---
 
 ## IA (uso responsável)
+
 - Modelo leve
 - Contexto curto
 - Prompt versionado por tenant
@@ -110,6 +121,7 @@ Prompt é tratado como **código**.
 ---
 
 ## WhatsApp
+
 - Uso da WhatsApp Cloud API (Meta)
 - Webhooks configurados no backend
 - Até 1.000 conversas/mês grátis por WABA
@@ -117,7 +129,9 @@ Prompt é tratado como **código**.
 ---
 
 ## Custos iniciais (com free trial)
+
 Durante o free trial da cloud:
+
 - Infra: **R$ 0**
 - WhatsApp: **R$ 0**
 - IA: único custo real inicial
@@ -127,6 +141,7 @@ Infra paga só depois dos créditos.
 ---
 
 ## O que NÃO entra agora
+
 - Billing automático
 - Frontend bonito
 - RAG avançado
@@ -138,6 +153,7 @@ Produto nasce simples e sólido.
 ---
 
 ## Preparação local (antes do cartão)
+
 Tudo deve rodar localmente:
 
 - Backend containerizado
@@ -151,6 +167,7 @@ Se roda local, sobe em cloud sem refatorar.
 ---
 
 ## Evolução planejada
+
 - Integração n8n por eventos
 - Confirmação de pagamento
 - Alertas operacionais
@@ -162,6 +179,7 @@ Nada disso bloqueia o core.
 ---
 
 ## Filosofia do projeto
+
 - Multi-tenant desde o início
 - Código simples > arquitetura mirabolante
 - Custo previsível

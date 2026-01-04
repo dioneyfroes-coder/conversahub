@@ -1,0 +1,26 @@
+{
+  "entry": [
+    {
+      "changes": [
+        {
+          "value": {
+            "metadata": {
+              "display_phone_number": "5511999999999"
+            },
+            "messages": [
+              {
+                "from": "5511988887777",
+                "id": "wamid.HBgMNTUxMTk4ODg4Nzc3Nw==",
+                "timestamp": "1700000000",
+                "type": "text",
+                "text": {
+                  "body": "oi"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

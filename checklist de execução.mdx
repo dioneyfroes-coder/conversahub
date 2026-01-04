@@ -1,81 +1,80 @@
 Fase 1 — Base do projeto (fundação)
+
 1. Repositório e padrões
 
- Criar repositório
+Criar repositório
 
- Definir stack (Node)
+Definir stack (Node)
 
- Definir padrão de pastas
+Definir padrão de pastas
 
- Criar .env.example
+Criar .env.development e .env.production
 
- Configurar lint / formatter (mínimo)
+Configurar lint / formatter (mínimo)
 
 2. Docker local
 
- Criar Dockerfile do backend
+Criar Dockerfile do backend
 
- Criar docker-compose.yml (somente backend)
+Criar docker-compose.yml (somente backend)
 
- Subir container local
+Subir container local
 
- Healthcheck simples (/health)
+Healthcheck simples (/health)
 
 Objetivo: garantir que deploy = subir container.
 
-Fase 2 — Multi-tenant (obrigatório)
-3. Modelo de dados
+Fase 2 — Multi-tenant (obrigatório) 3. Modelo de dados
 
- Tabela tenants
+Tabela tenants
 
- Tabela conversations
+Tabela conversations
 
- Tabela messages
+Tabela messages
 
- Tabela events
+Tabela events
 
- Índices por tenant_id
+Índices por tenant_id
 
 Nada de feature sem tenant_id.
 
 4. Resolução de tenant
 
- Identificar tenant por:
+Identificar tenant por:
 
 número do WhatsApp (WABA)
 
 ou token interno
 
- Middleware de tenant
+Middleware de tenant
 
- Bloquear acesso sem tenant válido
+Bloquear acesso sem tenant válido
 
 Sem tenant resolvido, request morre.
 
-Fase 3 — Core de conversa
-5. Endpoint de mensagem
+Fase 3 — Core de conversa 5. Endpoint de mensagem
 
- Endpoint /messages
+Endpoint /messages
 
- Recebe texto + identificador do usuário
+Recebe texto + identificador do usuário
 
- Cria/recupera conversa
+Cria/recupera conversa
 
- Anexa mensagem ao contexto
+Anexa mensagem ao contexto
 
 6. Contexto e estado
 
- Limitar histórico (ex: últimas 10 mensagens)
+Limitar histórico (ex: últimas 10 mensagens)
 
- Armazenar estado da conversa
+Armazenar estado da conversa
 
- Reset automático por inatividade
+Reset automático por inatividade
 
 Custo controlado começa aqui.
 
 7. Classificação de intenção
 
- Intenções básicas:
+Intenções básicas:
 
 agendamento
 
@@ -85,108 +84,103 @@ dúvida
 
 humano
 
- Engine simples (regra ou IA leve)
+Engine simples (regra ou IA leve)
 
- Fallback padrão
+Fallback padrão
 
-Fase 4 — IA (mock → real)
-8. Camada de IA (abstração)
+Fase 4 — IA (mock → real) 8. Camada de IA (abstração)
 
- Interface única para IA
+Interface única para IA
 
- Implementação mock (apenas testes)
+Implementação mock (apenas testes)
 
- Implementação OpenAI real
+Implementação OpenAI real
 
- Switch por env
+Switch por env
 
 Nunca chame OpenAI direto do controller.
 
 9. Prompt por tenant
 
- Prompt versionado por tenant
+Prompt versionado por tenant
 
- Prompt carregado do banco ou arquivo
+Prompt carregado do banco ou arquivo
 
- Validação de prompt
+Validação de prompt
 
 Prompt é dado crítico.
 
-Fase 5 — WhatsApp
-10. Simulador local
+Fase 5 — WhatsApp 10. Simulador local
 
- Payload mock do WhatsApp
+Payload mock do WhatsApp
 
- Script para simular conversa
+Script para simular conversa
 
- Teste end-to-end local
+Teste end-to-end local
 
 Sem WhatsApp real ainda.
 
 11. Integração WhatsApp Cloud API
 
- Webhook de verificação
+Webhook de verificação
 
- Webhook de mensagens
+Webhook de mensagens
 
- Envio de resposta
+Envio de resposta
 
- Tratamento de erro
+Tratamento de erro
 
 Aqui o produto “ganha vida”.
 
-Fase 6 — Segurança e operação
-12. Segurança mínima
+Fase 6 — Segurança e operação 12. Segurança mínima
 
- Variáveis sensíveis só via env
+Variáveis sensíveis só via env
 
- Sanitização de input
+Sanitização de input
 
- Rate limit básico
+Rate limit básico
 
- Logs estruturados
+Logs estruturados
 
 13. Logs e métricas
 
- Log de mensagens
+Log de mensagens
 
- Log de erro
+Log de erro
 
- Tempo de resposta
+Tempo de resposta
 
- Identificação por tenant
+Identificação por tenant
 
 Sem log, sem escala.
 
-Fase 7 — Banco separado (produção)
-14. Postgres remoto
+Fase 7 — Banco separado (produção) 14. Postgres remoto
 
- Criar VM do banco
+Criar VM do banco
 
- Configurar firewall
+Configurar firewall
 
- Criar usuário restrito
+Criar usuário restrito
 
- Conectar backend remoto
+Conectar backend remoto
 
 Docker não muda.
 
 15. Backup
 
- Dump diário automático
+Dump diário automático
 
- Testar restore
+Testar restore
 
- Documentar processo
+Documentar processo
 
 Backup não testado = backup inexistente.
 
-Fase 8 — Eventos (base para n8n)
-16. Sistema de eventos
+Fase 8 — Eventos (base para n8n) 16. Sistema de eventos
 
- Criar tabela events
+Criar tabela events
 
- Emitir eventos internos:
+Emitir eventos internos:
 
 conversa_finalizada
 
@@ -194,30 +188,29 @@ pedido_confirmado
 
 agendamento_criado
 
- Webhook de saída (futuro n8n)
+Webhook de saída (futuro n8n)
 
 Não integra agora, só prepara.
 
-Fase 9 — Pronto para vender
-17. Limites e controle
+Fase 9 — Pronto para vender 17. Limites e controle
 
- Limite de mensagens por tenant
+Limite de mensagens por tenant
 
- Corte automático de IA
+Corte automático de IA
 
- Fallback humano
+Fallback humano
 
 Protege sua margem.
 
 18. Documentação mínima
 
- README atualizado
+README atualizado
 
- Variáveis de ambiente
+Variáveis de ambiente
 
- Processo de deploy
+Processo de deploy
 
- Processo de rollback
+Processo de rollback
 
 Ordem de execução recomendada
 
